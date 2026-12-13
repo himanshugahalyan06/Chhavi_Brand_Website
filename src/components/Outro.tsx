@@ -16,7 +16,7 @@ export function Outro({ref}: {ref?: Ref<HTMLDivElement>}) {
           </span>
         </span>
         <span className="block overflow-hidden pb-[0.12em]">
-          <span data-line className="block text-burgundy [transform:translate3d(0,110%,0)]">
+          <span data-line className="block text-brass [transform:translate3d(0,110%,0)]">
             <em>{outro.line2[0]}</em>
             <span className="uppercase">{outro.line2[1]}</span>
           </span>

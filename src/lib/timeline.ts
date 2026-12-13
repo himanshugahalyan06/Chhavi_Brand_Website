@@ -3,13 +3,12 @@ import {DURATION} from './frames';
 import {clamp, easeOutCubic, range} from './math';
 
 /**
- * The whole page is one camera move: hero → macro on bag 1 (clasp/stitching)
- * → bag 2 → bag 3 → fast rewind back to the wide shot for the last line.
- * `u` is scroll progress through the pinned stage.
+ * The whole page is one campaign move: hero → Atelier Tote → Town Satchel →
+ * Field Backpack → a fast rewind back to the opening composition. `u` is
+ * scroll progress through the pinned stage.
  *
- * Film seconds: 0–5 hero→bag 1, 5–10 bag 1→bag 2, 10–15 bag 2→bag 3,
- * 15–20 bag 3→rewind. Retune BEATS / CARDS / FOCAL to your own film so each
- * card lands exactly when the camera settles.
+ * The first bag holds through 10 seconds, followed by a five-second hold for
+ * each of the other silhouettes.
  */
 
 const END = DURATION;
@@ -17,12 +16,12 @@ const END = DURATION;
 export const BEATS: Beat[] = [
   [0, 0],
   [0.055, 0], // hero holds while its type blurs away
-  [0.17, 5], // push in + crane up to bag 1
-  [0.25, 10], // fast push to bag 2
-  [0.39, 10], // hold — card 01
-  [0.49, 15], // move to bag 3
-  [0.63, 15], // hold — card 02
-  [0.73, END], // down to bag 3 hand
+  [0.17, 5], // ease into the first silhouette
+  [0.25, 10], // move to the Town Satchel
+  [0.39, 10], // hold — card 02
+  [0.49, 15], // move to the Field Backpack
+  [0.63, 15], // hold — card 03
+  [0.73, END], // settle on the final silhouette
   [0.87, END], // hold — card 03
   [0.955, 0], // rewind to the wide shot
   [1, 0],
@@ -53,25 +52,3 @@ export const holdAmount = (u: number, w: CardWindow) => clamp((u - w.inA) / (w.o
 /** Hero copy out, outro copy in. */
 export const HERO_OUT: [number, number] = [0.006, 0.07];
 export const OUTRO_IN: [number, number] = [0.93, 0.975];
-
-/**
- * Where the bag sits in the 16:9 frame (0–1) at each film second. Used to
- * keep the piece in view when a card narrows the film, and to steer the crop
- * on portrait phones.
- */
-export const FOCAL: [t: number, x: number, y: number][] = [
-  [0, 0.5, 0.5],
-  [5, 0.5, 0.36],
-  [10, 0.44, 0.56],
-  [15, 0.475, 0.8],
-  [END, 0.38, 0.47],
-];
-
-export function focalAt(t: number): [number, number] {
-  let i = 0;
-  while (i < FOCAL.length - 2 && t > FOCAL[i + 1][0]) i++;
-  const [t0, x0, y0] = FOCAL[i];
-  const [t1, x1, y1] = FOCAL[i + 1];
-  const k = clamp((t - t0) / (t1 - t0));
-  return [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k];
-}

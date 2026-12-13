@@ -3,8 +3,8 @@ import {brand, nav} from '../content';
 import {bagCount, bagStore, useBag, useFlash} from '../lib/bag';
 
 /**
- * Thin top bar, cream in `mix-blend-difference` so it reads over both the
- * dark film and the cream cards.
+ * Thin top bar, white in `mix-blend-difference` so it reads over the
+ * dark leather campaign and the ivory cards.
  */
 export function Nav() {
   const bag = useBag();
@@ -17,7 +17,7 @@ export function Nav() {
   }, [flash]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 text-bone mix-blend-difference">
+    <header className="fixed inset-x-0 top-0 z-40 text-white mix-blend-difference">
       <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between px-5 md:h-20 md:px-10">
         <a href="#top" className="flex items-baseline gap-3" aria-label={`${brand.name} home`}>
           <span className="display text-[22px] tracking-[0.18em] md:text-[24px]">{brand.name}</span>
@@ -25,16 +25,16 @@ export function Nav() {
 
         <nav className="flex items-center gap-8 max-md:hidden" aria-label="Primary">
           {nav.map((n) => (
-            <a key={n} href={n === 'The Collection' ? '#collection' : '#set'} className="group relative text-[12.5px] tracking-[0.02em] text-bone/80 transition-colors hover:text-bone">
+            <a key={n} href={n === 'Collection' ? '#collection' : n === 'Atelier' ? '#atelier' : '#contact'} className="group relative text-[12.5px] tracking-[0.02em] text-white/80 transition-colors hover:text-white">
               {n}
-              <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-bone transition-transform duration-500 ease-silk group-hover:origin-left group-hover:scale-x-100" />
+              <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-white transition-transform duration-500 ease-silk group-hover:origin-left group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-5">
-          <span className="h-4 w-px bg-bone/25 max-md:hidden" />
-          <button type="button" aria-label="Account" className="text-bone/80 hover:text-bone max-md:hidden">
+          <span className="h-4 w-px bg-white/25 max-md:hidden" />
+          <button type="button" aria-label="Account" className="text-white/80 hover:text-white max-md:hidden">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2">
               <circle cx="8" cy="5.2" r="2.7" />
               <path d="M2.8 14c.6-2.8 2.7-4.3 5.2-4.3s4.6 1.5 5.2 4.3" />
@@ -43,7 +43,7 @@ export function Nav() {
           <button
             type="button"
             onClick={() => bagStore.setOpen(true)}
-            className="label flex items-center gap-2 text-bone/85 hover:text-bone"
+            className="label flex items-center gap-2 text-white/85 hover:text-white"
             aria-label={`Open bag, ${count} item${count === 1 ? '' : 's'}`}
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2">
