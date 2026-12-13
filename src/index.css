@@ -1,28 +1,32 @@
 @import 'tailwindcss';
 
-/* Self-hosted display font — do not hotlink */
-@font-face {
-  font-family: 'Mazius Display';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('/fonts/MaziusDisplay.woff2') format('woff2');
-}
-
-/* Colours: burgundy, black and beige/cream only.
-   Replaces the Paraíba/pool palette of the original NAÏADE storefront. */
+/* Near-black leather, warm brass and an ivory paper backdrop. */
 @theme {
-  --color-ink: #0b0708;
-  --color-ink-2: #150d0f;
-  --color-burgundy: #6b1426;
-  --color-burgundy-deep: #3a0a14;
-  --color-wine: #8f2a3a;
-  --color-bone: #f1e8da;
-  --color-bone-2: #e6d9c4;
-  --color-beige: #d9c7ab;
-  --color-mist: #9a8f84;
+  --color-ink: #080706;
+  --color-ink-2: #120e0b;
+  --color-ink-3: #211710;
+  --color-bone: #eee7dc;
+  --color-bone-2: #e2d6c6;
+  --color-stone: #cbbba8;
+  --color-mist: #a39482;
+  --color-graphite: #39291f;
+  --color-cognac: #8c512e;
+  --color-brass: #c49a68;
 
-  --font-display: 'Mazius Display', 'Didot', 'Bodoni 72', serif;
+  --color-background: #080706;
+  --color-foreground: #eee7dc;
+  --color-card: #211710;
+  --color-card-foreground: #eee7dc;
+  --color-muted-foreground: #a39482;
+  --color-border: #594637;
+  --color-ring: #c49a68;
+  --color-chart-1: #a45b37;
+  --color-chart-2: #c49a68;
+  --color-chart-3: #73513b;
+  --color-chart-4: #d8c3a6;
+  --color-chart-5: #8c512e;
+
+  --font-display: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif;
   --font-sans: 'Albert Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Martian Mono', ui-monospace, monospace;
 
@@ -32,26 +36,7 @@
 
   --ease-silk: cubic-bezier(0.2, 0.7, 0.1, 1);
   --ease-drawer: cubic-bezier(0.7, 0, 0.2, 1);
-
-  /* shadcn-style tokens required by BagConveyor (dark-only theme) */
-  --color-background: #0b0708;
-  --color-foreground: #f1e8da;
-  --color-card: #150d0f;
-  --color-card-foreground: #f1e8da;
-  --color-border: color-mix(in oklab, var(--color-bone) 12%, transparent);
-  --color-muted: #150d0f;
-  --color-muted-foreground: #9a8f84;
-  --color-ring: #8f2a3a;
-
-  /* Price-tier ring colours, dark to light */
-  --color-chart-1: #3a0a14;
-  --color-chart-2: #6b1426;
-  --color-chart-3: #8f2a3a;
-  --color-chart-4: #b9936b;
-  --color-chart-5: #d9c7ab;
 }
-
-@custom-variant dark (&:where(.dark, .dark *));
 
 /* Lenis */
 html.lenis,
@@ -81,12 +66,11 @@ body {
   overflow-x: clip;
 }
 ::selection {
-  background: var(--color-burgundy);
-  color: var(--color-bone);
+  background: var(--color-brass);
+  color: var(--color-ink);
 }
 
-/* Mazius Display at display sizes: high optical size, tight, swashy.
-   Mazius has no true italic, so we use colour/weight contrast instead. */
+/* Bodoni at display sizes: high optical size, tight, swashy italics. */
 .display {
   font-family: var(--font-display);
   font-variation-settings: 'opsz' 96;
@@ -96,9 +80,7 @@ body {
 }
 .display em,
 .display .it {
-  font-style: normal;
-  color: var(--color-burgundy);
-  font-weight: 500;
+  font-style: italic;
   letter-spacing: -0.035em;
 }
 .label {
@@ -126,13 +108,13 @@ body {
   filter: blur(0);
 }
 
-/* Projected-film grain — lower opacity per brand spec */
+/* Projected-film grain */
 .grain {
   position: fixed;
   inset: -50%;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.07;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 0.6s steps(3) infinite;
 }
@@ -143,7 +125,7 @@ body {
   100% { transform: translate3d(0, 0, 0); }
 }
 
-/* Cream/beige glint sweep instead of teal */
+/* Brass glint that sweeps across buttons and the wordmark */
 @keyframes glint {
   0% { transform: translateX(-120%) skewX(-18deg); }
   60%, 100% { transform: translateX(320%) skewX(-18deg); }
@@ -157,7 +139,7 @@ body {
   position: absolute;
   inset: 0 auto 0 0;
   width: 35%;
-  background: linear-gradient(90deg, transparent, rgb(217 199 171 / 0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgb(196 154 104 / 0.35), transparent);
   transform: translateX(-120%) skewX(-18deg);
   pointer-events: none;
 }

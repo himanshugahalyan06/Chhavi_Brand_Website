@@ -5,6 +5,7 @@ import {defineConfig} from 'vite';
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
+    // Frame sequence and loop video live in public/ and are served as-is.
     target: 'es2020',
   },
 });

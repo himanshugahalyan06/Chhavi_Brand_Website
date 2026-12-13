@@ -1,23 +1,11 @@
 import {useSyncExternalStore} from 'react';
 
-/**
- * Shopping-bag store: product id → quantity, shared by every card.
- * Falls back to local-only behaviour when env vars are empty.
- * Keeps the same hooks (useBag, useBagOpen, useFlash) as the original demo.
- */
+/** A tiny shopping-bag store: product id → quantity, shared by every card. */
 
 type Bag = Record<string, number>;
 
 let bag: Bag = {};
 let open = false;
-let flash: {id: string; at: number} | null = null;
-let cartId: string | null = null;
-
-try {
-  const stored = localStorage.getItem('bag_cart_id');
-  cartId = stored || null;
-} catch {}
-
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
@@ -44,14 +32,14 @@ export const bagStore = {
     open = v;
     emit();
   },
+  /** Announce the last add, for the toast and the bag-count bump. */
   flash(id: string) {
     flash = {id, at: Date.now()};
     emit();
   },
-  getCartId() {
-    return cartId;
-  },
 };
+
+let flash: {id: string; at: number} | null = null;
 
 export const useBag = () => useSyncExternalStore(subscribe, () => bag);
 export const useBagOpen = () => useSyncExternalStore(subscribe, () => open);

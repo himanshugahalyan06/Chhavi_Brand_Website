@@ -2,8 +2,8 @@ import {useEffect, useState} from 'react';
 import {brand} from '../content';
 
 /**
- * Holds the page on the wordmark while the hero frame and a coarse spread of
- * the film decode, then lifts like a curtain. Gives up waiting after 6 s.
+ * Holds the page on the wordmark while the campaign and product photos load,
+ * then lifts like a curtain. Gives up waiting after 6 s.
  */
 export function Preloader({progress}: {progress: number}) {
   const [gone, setGone] = useState(false);
@@ -34,11 +34,11 @@ export function Preloader({progress}: {progress: number}) {
         <p className="display text-[clamp(44px,8vw,96px)] tracking-[0.2em] text-bone">{brand.name}</p>
         <div className="mx-auto mt-6 h-px w-[min(240px,50vw)] overflow-hidden bg-bone/10">
           <div
-            className="h-full origin-left bg-burgundy transition-transform duration-500 ease-silk"
+            className="h-full origin-left bg-brass transition-transform duration-500 ease-silk"
             style={{transform: `scaleX(${done ? 1 : progress})`}}
           />
         </div>
-        <p className="label mt-4 text-bone/40">{brand.collection} · Full-grain Italian leather</p>
+        <p className="label mt-4 text-bone/40">{brand.collection} · Hand-finished leather</p>
       </div>
     </div>
   );

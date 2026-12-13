@@ -5,8 +5,8 @@ import {bagStore} from '../lib/bag';
 type Props = {product: Product; side: 'left' | 'right'; ref?: Ref<HTMLElement>};
 
 /**
- * The add-to-bag card that slides in once the camera has landed on a piece.
- * Desktop: a full-height cream panel from the left or right edge (the Stage
+ * The add-to-cart card that slides in once the camera has landed on a piece.
+ * Desktop: a full-height ivory panel from the left or right edge (the Stage
  * narrows the film so the bag stays in view). Phones: a bottom sheet.
  * The Stage drives `transform` and the `[data-k]` stagger directly.
  */
@@ -14,8 +14,8 @@ export function ProductCard({product, side, ref}: Props) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const add = async () => {
-    await bagStore.add(product.id, qty);
+  const add = () => {
+    bagStore.add(product.id, qty);
     bagStore.flash(product.id);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 2400);
@@ -40,7 +40,7 @@ export function ProductCard({product, side, ref}: Props) {
 
       <div className="mt-[clamp(10px,2.4vh,26px)] max-md:flex max-md:items-end max-md:gap-4">
         <div className="min-w-0 flex-1">
-          <p data-k className="label text-burgundy-deep">
+          <p data-k className="label text-cognac">
             {product.eyebrow}
           </p>
           <h3 data-k className="display mt-2 text-[clamp(40px,4.3vw,78px)] max-md:text-[40px]">
@@ -58,14 +58,14 @@ export function ProductCard({product, side, ref}: Props) {
 
       <figure
         data-k
-        className="relative mt-[clamp(12px,2.4vh,24px)] min-h-0 flex-1 overflow-hidden rounded-[22px] bg-[radial-gradient(70%_70%_at_50%_45%,#e2ded9,#cbc6c1)]"
+      className="relative mt-[clamp(12px,2.4vh,24px)] min-h-0 flex-1 overflow-hidden rounded-[22px] bg-[radial-gradient(70%_70%_at_50%_45%,#d8c6b0,#b69c81)]"
       >
         <img
           src={product.image}
           alt={`${product.name.join(' ')}, ${product.material}`}
-          className="absolute inset-0 m-auto h-full w-full object-contain [mask-image:radial-gradient(closest-side,black_72%,transparent)]"
+          className="absolute inset-0 m-auto h-full w-full object-contain p-3"
         />
-        <figcaption className="label absolute bottom-3 left-4 text-ink/40">Leather · Italy</figcaption>
+        <figcaption className="label absolute bottom-3 left-4 text-ink/50">Hand-finished leather</figcaption>
         <span className="label absolute top-3 right-4 text-ink/40">{product.index}</span>
       </figure>
 
@@ -82,12 +82,12 @@ export function ProductCard({product, side, ref}: Props) {
         <button
           type="button"
           onClick={add}
-          className="glint label h-12 flex-1 rounded-full bg-ink px-5 text-bone transition-colors duration-500 hover:bg-bone-2"
+          className="glint label h-12 flex-1 rounded-full bg-ink px-5 text-bone transition-colors duration-500 hover:bg-graphite"
         >
           <span className="relative z-10 inline-flex items-center gap-2">
             {added ? (
               <>
-                <span className="inline-block size-1.5 rounded-full bg-burgundy" /> Added to bag
+                <span className="inline-block size-1.5 rounded-full bg-brass" /> Added to bag
               </>
             ) : (
               'Add to bag'

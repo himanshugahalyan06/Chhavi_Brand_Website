@@ -12,7 +12,7 @@ export function BagDrawer() {
   useEffect(() => {
     if (!flash) return;
     const p = products.find((x) => x.id === flash.id);
-    setToast(p ? p.name.join(' ') : 'The collection set');
+    setToast(p ? p.name.join(' ') : 'The Carry Set');
     const t = window.setTimeout(() => setToast(null), 2600);
     return () => window.clearTimeout(t);
   }, [flash]);
@@ -36,8 +36,8 @@ export function BagDrawer() {
           toast ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'
         }`}
       >
-        <div className="flex items-center gap-4 rounded-full bg-ink-2/90 py-2 pr-2 pl-5 text-bone shadow-[0_20px_60px_-15px_rgb(107_20_38/0.35)] ring-1 ring-burgundy/25 backdrop-blur-md">
-          <span className="size-1.5 rounded-full bg-burgundy shadow-[0_0_12px_2px_rgb(107_20_38/0.8)]" />
+        <div className="flex items-center gap-4 rounded-full bg-ink-2/90 py-2 pr-2 pl-5 text-bone shadow-[0_20px_60px_-15px_rgb(177_117_71/0.35)] ring-1 ring-brass/25 backdrop-blur-md">
+          <span className="size-1.5 rounded-full bg-brass shadow-[0_0_12px_2px_rgb(177_117_71/0.6)]" />
           <span className="text-[13px] whitespace-nowrap">
             <span className="text-bone/55">Added</span> {toast}
           </span>
@@ -51,19 +51,24 @@ export function BagDrawer() {
       <div
         aria-hidden
         onClick={() => bagStore.setOpen(false)}
-        className={`fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] transition-opacity duration-700 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        className={`fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] transition-opacity duration-700 ${
+          open ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
       />
+
       <aside
         aria-label="Shopping bag"
         aria-hidden={!open}
+        inert={!open}
         data-lenis-prevent
+        style={{transform: open ? 'translate3d(0, 0, 0)' : 'translate3d(100%, 0, 0)'}}
         className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-[460px] flex-col bg-ink-2 text-bone transition-transform duration-[900ms] ease-drawer ${
-          open ? 'translate-x-0' : 'translate-x-full'
+          open ? '' : 'pointer-events-none'
         }`}
       >
         <div className="flex items-center justify-between border-b border-bone/10 px-7 py-6">
           <p className="display text-[34px]">
-            Your <em className="text-burgundy">bag</em>
+            Your <em className="text-brass">bag</em>
           </p>
           <button type="button" onClick={() => bagStore.setOpen(false)} className="label text-bone/60 hover:text-bone">
             Close ✕
@@ -75,17 +80,17 @@ export function BagDrawer() {
             <div className="grid h-full place-items-center text-center">
               <div>
                 <p className="display text-[40px] text-bone/80">
-                  Still <em>water.</em>
+                  Room for <em>more.</em>
                 </p>
-                <p className="mt-3 text-[13px] text-bone/45">Your bag is empty — scroll the film and add a bag.</p>
+                <p className="mt-3 text-[13px] text-bone/45">Your shopping bag is empty. Find the piece that goes everywhere.</p>
               </div>
             </div>
           ) : (
             <ul className="divide-y divide-bone/10">
               {lines.map((p) => (
                 <li key={p.id} className="flex gap-4 py-5">
-                  <div className="size-24 shrink-0 overflow-hidden rounded-2xl bg-[#cfcac5]">
-                    <img src={p.image} alt="" className="h-full w-full scale-125 object-cover" />
+                  <div className="size-24 shrink-0 overflow-hidden rounded-2xl bg-bone-2">
+                    <img src={p.image} alt="" className="h-full w-full object-contain p-1" />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <p className="label text-bone/40">N°{p.index}</p>
@@ -119,23 +124,15 @@ export function BagDrawer() {
             </p>
             <p className="display text-[30px] tabular-nums">{formatPrice(subtotal)}</p>
           </div>
-          <p className="mt-1 text-[11.5px] text-bone/35">Complimentary insured delivery across India.</p>
+          <p className="mt-1 text-[11.5px] text-bone/35">Complimentary insured delivery and engraving.</p>
           <button
             type="button"
             disabled={!lines.length}
-            className="glint label mt-5 h-13 w-full rounded-full bg-burgundy py-4 text-bone transition-opacity disabled:opacity-30"
-            onClick={() => {
-              const cartId = bagStore.getCartId?.();
-              if (cartId) {
-                window.location.href = `/cart/${cartId}`;
-              } else {
-                window.location.href = '/shop';
-              }
-            }}
+            className="glint label mt-5 h-13 w-full rounded-full bg-brass py-4 text-ink transition-opacity disabled:opacity-30"
           >
             <span className="relative z-10">Checkout</span>
           </button>
-          <p className="mt-3 text-center text-[10.5px] text-bone/30">Concept store — checkout via Shopify.</p>
+          <p className="mt-3 text-center text-[10.5px] text-bone/30">Concept store — checkout is not connected.</p>
         </div>
       </aside>
     </>

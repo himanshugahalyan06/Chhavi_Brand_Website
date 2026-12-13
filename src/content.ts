@@ -1,26 +1,11 @@
-/**
- * All copy lives here. [BRAND] is a premium bag house — handbags, totes and
- * backpacks in full-grain Italian leather. Pieces, prices and specs are
- * placeholder content; replace them before you ship.
- */
-
 export const brand = {
-  name: '[BRAND]',
-  collection: '[COLLECTION NAME]',
-  tagline: 'Premium leather bags, hand-finished.',
+  name: 'CHHAVI',
+  collection: 'The Atelier Collection',
+  tagline: 'Leather goods for a life in motion',
+  line: 'Full-grain leather, shaped and stitched by hand.',
 };
 
-export const nav = ['Collections', 'Atelier', 'The Collection', 'Journal'];
-
-export const hero = {
-  // Headline lines: roman parts render as capitals, italic parts stay lower-case.
-  headline: [
-    [{t: 'Crafted', i: true}, {t: ' in'}],
-    [{t: 'full-grain leather.'}],
-    [{t: 'Carried '}, {t: 'after', i: true}, {t: ' dark.'}],
-  ],
-  line: 'Handbags, totes and backpacks from our leather workshop.',
-};
+export const nav = ['Collection', 'Atelier', 'Contact'];
 
 export type Product = {
   id: string;
@@ -34,66 +19,76 @@ export type Product = {
   price: number;
 };
 
-const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
+const media = (file: string) => `${import.meta.env.BASE_URL}media/${file}`;
 
 export const products: Product[] = [
   {
     id: 'atelier-tote',
     index: '01',
-    eyebrow: 'Handbag',
-    name: ['The Atelier', 'Tote'],
-    material: 'Full-grain Italian leather',
+    eyebrow: 'The everyday icon',
+    name: ['Atelier', 'Tote'],
+    material: 'Full-grain Italian calfskin · brushed brass',
     description:
-      'A structured tote cut from a single hide, vegetable-tanned and hand-stitched at our workshop. Interior slip pocket and brass feet.',
-    image: media('bag-01.webp'),
-    specs: [['Dimensions', '36 × 30 × 14 cm'], ['Material', 'Full-grain Italian leather'], ['Hardware', 'Solid brass']],
-    price: 42000,
+      'A beautifully balanced carryall with a generous interior, hand-painted edges and a softly structured silhouette. Made to move from weekday mornings to the long way home.',
+    image: media('atelier-tote.jpg'),
+    specs: [
+      ['Leather', 'Calfskin'],
+      ['Carry', 'Shoulder'],
+      ['Width', '38 cm'],
+    ],
+    price: 42900,
   },
   {
     id: 'town-satchel',
     index: '02',
-    eyebrow: 'Handbag',
-    name: ['The Town', 'Satchel'],
-    material: 'Full-grain Italian leather',
+    eyebrow: 'The city companion',
+    name: ['Town', 'Satchel'],
+    material: 'Pebbled calfskin · antique brass',
     description:
-      'Compact satchel with a turn-lock clasp, adjustable shoulder strap and a lined interior made for daily carry.',
-    image: media('bag-02.webp'),
-    specs: [['Dimensions', '28 × 22 × 12 cm'], ['Material', 'Full-grain Italian leather'], ['Hardware', 'Turn-lock brass']],
-    price: 38000,
+      'A compact, considered shape with a sculpted flap, secure turn-lock and an adjustable strap. Every detail is made for days when only the essentials will do.',
+    image: media('town-satchel.jpg'),
+    specs: [
+      ['Leather', 'Pebbled calf'],
+      ['Carry', 'Crossbody'],
+      ['Width', '26 cm'],
+    ],
+    price: 36500,
   },
   {
     id: 'field-backpack',
     index: '03',
-    eyebrow: 'Backpack',
-    name: ['The Field', 'Backpack'],
-    material: 'Full-grain Italian leather',
+    eyebrow: 'The open-road piece',
+    name: ['Field', 'Backpack'],
+    material: 'Waxed leather · solid brass',
     description:
-      'Roll-top backpack with leather drawstring, padded laptop compartment and reinforced base for travel.',
-    image: media('bag-03.webp'),
-    specs: [['Dimensions', '34 × 26 × 13 cm'], ['Material', 'Full-grain Italian leather'], ['Capacity', '14 L']],
-    price: 46000,
+      'A relaxed, handsome backpack with a roomy drawstring interior and considered pockets. It develops a one-of-a-kind patina with every place it goes.',
+    image: media('field-backpack.jpg'),
+    specs: [
+      ['Leather', 'Waxed hide'],
+      ['Carry', 'Backpack'],
+      ['Height', '39 cm'],
+    ],
+    price: 48900,
   },
 ];
 
-export const outro = {
-  line1: 'Three bags.',
-  line2: ['One ', 'atelier.'],
+export const set = {
+  name: 'The Carry Set',
+  body: 'Three distinct silhouettes, one considered point of view. Full-grain leather and hand-finished brass, made to be carried for years.',
 };
 
-export const closing = {
-  eyebrow: 'The complete set',
-  title: ['Take the whole', 'collection'],
-  body: 'Handbag, satchel and backpack, cut from hides of the same tannage so their tone matches under any light. Delivered in one case, hand-finished in our atelier.',
-  setNote: 'Set of three',
+export const outro = {
+  line1: 'Carry what',
+  line2: ['matters', ' most.'] as [string, string],
 };
 
 export const footer = {
-  columns: [
-    ['Shop', ['Handbags', 'Totes', 'Backpacks', 'shop.']],
-    ['House', ['About', 'Care', 'Shipping & Returns', 'talk.']],
-  ] as [string, string[]][],
-  concept: '[BRAND] is a premium bag house. Prices in INR. Imagery is illustrative until your own film and photography are added.',
+  email: 'concierge@chhavi.com',
 };
 
-export const formatPrice = (n: number) =>
-  new Intl.NumberFormat('en-IN', {style: 'currency', currency: 'INR', maximumFractionDigits: 0}).format(n);
+export const formatPrice = (price: number) =>
+  new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(price);
